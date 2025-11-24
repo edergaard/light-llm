@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install deps (torch cpu)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Smoke train
+        run: |
+          python -m freecad_llm.train --steps 10
+
+      - name: Quantize
+        run: |
+          python -m freecad_llm.prune_quantize
+
+      - name: Inference sample
+        run: |
+          python -m freecad_llm.infer "创建一个圆柱 半径2 高10" | tee infer_output.txt
+          test -s infer_output.txt
+

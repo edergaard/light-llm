@@ -1,0 +1,10 @@
+numpy
+sympy
+jinja2
+networkx
+fsspec
+filelock
+typing-extensions
+pillow
+# 注意：torch/torchvision/torchaudio 请使用 CPU 索引安装：
+# py -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
